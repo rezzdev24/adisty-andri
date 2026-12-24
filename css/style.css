@@ -1,0 +1,111 @@
+/* ===== Warna & font ===== */
+:root{--cream:#f8f2e7;--white:#fffdf9;--gold:#a98235;--light:#dcc58e;--ink:#4a3f30}
+html{scroll-behavior:smooth}
+body{font-family:Jost,sans-serif;font-weight:300;background:var(--white);color:var(--ink);text-align:center;padding-bottom:90px}
+body.locked{overflow:hidden}
+h2,h3,blockquote{font-family:'Cormorant Garamond',serif;font-weight:700}
+h2{font-size:2.4rem;margin-bottom:2rem}
+.script{font-family:'Great Vibes',cursive;color:var(--gold);font-weight:400}
+section{position:relative;padding:80px 16px;overflow:hidden}
+.tint{background:var(--cream)}
+.narrow{max-width:620px}
+
+/* ===== Dekorasi bunga di sudut ===== */
+.floral::before,.floral::after,#cover::before,#cover::after{content:"";position:absolute;width:190px;height:190px;background:url(../assets/icons/flower.svg) center/contain no-repeat;pointer-events:none;z-index:1}
+.floral::before,#cover::before{top:-35px;left:-35px}
+.floral::after,#cover::after{bottom:-35px;right:-35px;transform:rotate(180deg)}
+
+/* ===== Loading & pembuka ===== */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--cream);font-size:3rem;transition:.6s}
+#loader span{animation:pulse 1.2s infinite alternate}
+#loader.hide{opacity:0;visibility:hidden}
+#cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:auto;padding:24px;background:linear-gradient(#f8f2e755,#f8f2e7cc),var(--background-image) center/cover;transition:transform 1.2s cubic-bezier(.7,0,.2,1),visibility 1.2s}
+#cover.open{transform:translateY(-100%);visibility:hidden}
+/* Bingkai lengkung: ciri khas desain */
+.arch{width:min(100%,390px);padding:70px 24px 35px;background:#fffdf9ed;border:1px solid var(--gold);outline:1px solid var(--light);outline-offset:8px;border-radius:220px 220px 16px 16px;position:relative;z-index:2}
+.arch h1{font-size:4.2rem;margin:20px 0}
+
+/* ===== Beranda & mempelai ===== */
+/* ===== Beranda ===== */
+.hero{min-height:100svh;display:grid;place-items:center;color:#fff;isolation:isolate}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,#000c);z-index:-1}
+.hero>div{align-self:end;padding-bottom:70px}
+.hero p{font-weight:400;font-size:1.3rem;margin-bottom:8px;text-shadow:0 2px 8px #000}
+.hero .big{color:#ffe7a8;font-size:clamp(3.8rem,13vw,8rem);margin-bottom:8px;text-shadow:0 2px 6px #000,0 0 18px #000a}
+blockquote{max-width:700px;margin:0 auto 4rem;font-size:1.45rem;font-style:italic;font-weight:500}
+blockquote footer{font:400 .9rem Jost;margin-top:12px;color:var(--gold)}
+.portrait{width:min(100%,280px);aspect-ratio:3/4;object-fit:cover;border-radius:200px 200px 12px 12px;border:1px solid var(--gold);padding:8px;margin-bottom:20px}
+h3.script{font-size:2.5rem}
+.social-links{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.social-links a{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:var(--white);color:var(--gold);text-decoration:none;transition:.2s}
+.social-links a:hover,.social-links a:focus-visible{background:var(--gold);color:#fff;transform:translateY(-2px)}
+
+/* ===== Countdown & kartu ===== */
+#countdown{display:flex;justify-content:center;gap:10px;margin-bottom:3rem}
+#countdown div{width:80px;padding:14px 0;background:var(--white);border:1px solid var(--light);border-radius:40px 40px 8px 8px}
+#countdown b{display:block;font:700 2rem 'Cormorant Garamond';color:var(--gold)}
+.card-event{height:100%;background:var(--white);border:1px solid var(--light);outline:1px solid var(--light);outline-offset:6px;border-radius:120px 120px 12px 12px;padding:50px 24px 30px}
+.btn{border-radius:50px;padding:10px 20px;margin:4px}
+.btn-gold{--bs-btn-color:#fff;--bs-btn-bg:#8d6b28;--bs-btn-hover-bg:#73561d;--bs-btn-hover-color:#fff;--bs-btn-active-bg:#73561d;--bs-btn-active-color:#fff;--bs-btn-disabled-bg:#b9a37a;--bs-btn-disabled-color:#fff}
+.btn-outline-gold{--bs-btn-color:#8d6b28;--bs-btn-border-color:#a98235;--bs-btn-hover-bg:#8d6b28;--bs-btn-hover-color:#fff;--bs-btn-active-bg:#73561d;--bs-btn-active-color:#fff}
+
+/* ===== Love Story ===== */
+.section-title{position:relative;z-index:2;font-size:clamp(2.8rem,10vw,4rem)}
+.narrow-story{max-width:900px;position:relative;z-index:2}
+.timeline{position:relative;list-style:none;padding:0;margin:0}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;left:17px;width:2px;background:var(--gold)}
+.timeline-item{position:relative;padding:0 0 32px 52px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-heart{position:absolute;left:0;top:24px;width:36px;height:36px;display:grid;place-items:center;background:var(--white);border:1px solid var(--gold);border-radius:50%;color:var(--gold)}
+.story-card{background:var(--white);border:1px solid var(--light);border-radius:24px;padding:20px}
+.story-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin-bottom:16px}
+.story-card p:last-child{margin-bottom:0}
+.story-date{font:700 1.5rem 'Cormorant Garamond',serif;color:var(--gold);margin-bottom:4px}
+
+/* ===== Galeri & ucapan ===== */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative;z-index:2}
+.gallery img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px;cursor:zoom-in}
+form{position:relative;z-index:2}
+.form-control,.form-select{margin-bottom:12px;border-color:var(--light);padding:12px}
+#list{max-height:420px;overflow:auto;margin-top:24px;text-align:left}
+.wish{border-bottom:1px solid var(--light);padding:14px 4px;overflow-wrap:anywhere}
+
+/* ===== Wedding Gift ===== */
+.gift-intro{position:relative;z-index:2;margin-bottom:2rem}
+.gift-card{position:relative;z-index:2;background:var(--white);border:1px solid var(--gold);outline:1px solid var(--light);outline-offset:6px;border-radius:32px;padding:32px 20px;margin-bottom:32px;overflow-wrap:anywhere}
+.gift-card:last-child{margin-bottom:0}
+.bank-logo{width:140px;max-height:60px;object-fit:contain;margin-bottom:12px}
+.bank-name{font-weight:500;margin-bottom:4px}
+.account-number{font:700 2rem 'Cormorant Garamond',serif;letter-spacing:2px;color:var(--gold);margin-bottom:4px}
+.gift-icon{font-size:2.4rem;color:var(--gold)}
+
+/* ===== Navigasi & tombol melayang ===== */
+.bottom-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;width:min(96%,540px);display:flex;padding:8px 4px;background:#fffdf9f2;border:1px solid var(--light);border-radius:40px;box-shadow:0 8px 24px #4a3f3025}
+.bottom-nav a{flex:1;min-width:0;color:var(--ink);text-decoration:none;font-size:.62rem;display:grid;justify-items:center}
+.bottom-nav i{font-size:1.15rem;color:var(--gold)}
+.floating{position:fixed;right:14px;bottom:95px;z-index:20;display:grid;gap:8px}
+.floating button{width:44px;height:44px;border-radius:50%;border:1px solid var(--light);background:var(--white);color:var(--gold)}
+
+/* ===== Animasi kelopak ===== */
+#petals span{position:fixed;top:-20px;width:11px;height:15px;background:#e6c9a8;border-radius:80% 0;opacity:.7;z-index:60;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(90px,110vh) rotate(420deg)}}
+@keyframes pulse{to{transform:scale(1.15);opacity:.5}}
+
+/* ===== Warna kehadiran ===== */
+.hadir,.form-select.hadir{color:#1e7e34}
+.tidak-hadir,.form-select.tidak-hadir{color:#c62828}
+#attendance option{color:var(--ink)}
+
+/* ===== Layar tablet & desktop ===== */
+@media(min-width:768px){
+  .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .floral::before,.floral::after,#cover::before,#cover::after{width:300px;height:300px}
+  .bottom-nav a{font-size:.7rem}
+  .timeline::before{left:calc(50% - 1px)}
+  .timeline-item{width:50%;padding:0 44px 32px 0}
+  .timeline-item:nth-child(even){margin-left:50%;padding:0 0 32px 44px}
+  .timeline-heart{left:auto;right:-18px}
+  .timeline-item:nth-child(even) .timeline-heart{left:-18px;right:auto}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#petals{display:none}}
